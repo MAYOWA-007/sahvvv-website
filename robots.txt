@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sahvvv.com/sitemap.xml
