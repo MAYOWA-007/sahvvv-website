@@ -72,18 +72,172 @@ spotifyPreview.addEventListener('toggle', () => {
   spotifyEmbed.replaceChildren(player);
 });
 
-const launch = document.querySelector('[data-video-launch]');
+function standardClick(event) {
+  return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+}
 
-launch.addEventListener('click', (event) => {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+const videoFrame = document.getElementById('video-frame');
+const launcherTemplate = videoFrame.querySelector('[data-video-launch]').cloneNode(true);
+const filmTitle = document.querySelector('[data-film-title]');
+const filmDirect = document.querySelector('[data-film-direct]');
+const filmControls = document.querySelector('[data-film-controls]');
+const filmStatus = document.querySelector('[data-film-status]');
+const films = [...document.querySelectorAll('[data-film]')];
+let filmIndex = 0;
+
+function selectFilm(index) {
+  filmIndex = (index + films.length) % films.length;
+  const selected = films[filmIndex];
+  const title = selected.dataset.title;
+  for (const film of films) film.removeAttribute('aria-current');
+  selected.setAttribute('aria-current', 'true');
+  filmTitle.textContent = title;
+  filmDirect.href = selected.href;
+  filmStatus.textContent = `${filmIndex + 1} of ${films.length} · ${title}`;
+  const launcher = launcherTemplate.cloneNode(true);
+  launcher.href = selected.href;
+  launcher.setAttribute('aria-label', `Play ${title} by SAHVVV`);
+  launcher.querySelector('img').src = selected.dataset.poster;
+  videoFrame.replaceChildren(launcher);
+}
+
+filmControls.hidden = false;
+filmStatus.textContent = `1 of ${films.length} · ${filmTitle.textContent}`;
+for (const button of filmControls.querySelectorAll('[data-film-step]')) {
+  button.addEventListener('click', () => selectFilm(filmIndex + Number(button.dataset.filmStep)));
+}
+for (const [index, film] of films.entries()) {
+  film.addEventListener('click', (event) => {
+    if (!standardClick(event)) return;
+    event.preventDefault();
+    selectFilm(index);
+  });
+}
+
+videoFrame.addEventListener('click', (event) => {
+  const launch = event.target.closest('[data-video-launch]');
+  if (!launch || !standardClick(event)) return;
+  const id = new URL(launch.href).searchParams.get('v');
+  if (!id || !/^[\w-]{11}$/.test(id)) return;
   event.preventDefault();
   const player = document.createElement('iframe');
-  player.src = 'https://www.youtube-nocookie.com/embed/Upq4jGPPyRs?autoplay=1&rel=0&playsinline=1';
-  player.title = 'SAHVVV — Dangerous (Official Music Video)';
+  player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+  player.title = `${filmTitle.textContent} by SAHVVV`;
   player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   player.referrerPolicy = 'strict-origin-when-cross-origin';
   player.allowFullscreen = true;
   player.tabIndex = 0;
-  document.getElementById('video-frame').replaceChildren(player);
+  videoFrame.replaceChildren(player);
   player.focus();
 });
+
+const invitation = document.querySelector('[data-invitation-dialog]');
+const inviteOpen = document.querySelector('[data-invitation-open]');
+const unseal = invitation.querySelector('[data-unseal]');
+const invitationNote = invitation.querySelector('[data-invitation-note]');
+inviteOpen.addEventListener('click', (event) => {
+  if (!standardClick(event) || typeof invitation.showModal !== 'function') return;
+  event.preventDefault();
+  invitation.removeAttribute('data-unsealed');
+  unseal.hidden = false;
+  invitationNote.hidden = true;
+  invitation.showModal();
+});
+unseal.addEventListener('click', () => {
+  invitation.setAttribute('data-unsealed', '');
+  invitationNote.hidden = false;
+  unseal.hidden = true;
+  invitationNote.querySelector('a').focus();
+});
+invitation.addEventListener('close', () => inviteOpen.focus({preventScroll:true}));
+
+const now = new Date();
+const localDay = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+const days = (Date.UTC(2026, 11, 11) - localDay) / 86400000;
+if (days > 0) {
+  document.querySelector('[data-release-remaining]').textContent = `${days} ${days === 1 ? 'day' : 'days'} to release`;
+} else {
+  for (const link of document.querySelectorAll('[data-release-action]')) {
+    const label = [...link.childNodes].find(node => node.nodeType === Node.TEXT_NODE);
+    if (label) label.nodeValue = 'Open release page ';
+  }
+}
+
+const game = document.querySelector('[data-game]');
+const board = game.querySelector('[data-game-board]');
+const gameStatus = game.querySelector('[data-game-status]');
+const symbols = [['◆','Diamond'], ['✦','Star'], ['☾','Crescent'], ['❄','Snowflake'], ['◈','Crystal'], ['●','Pearl']];
+let first;
+let mismatched;
+let pairs;
+let turns;
+let timer;
+
+function tileLabel(tile, name) {
+  tile.setAttribute('aria-label', `Tile ${Number(tile.dataset.tile)+1}: ${name}`);
+}
+
+function resetGame() {
+  clearTimeout(timer);
+  first = null;
+  mismatched = false;
+  pairs = 0;
+  turns = 0;
+  const cards = [...symbols, ...symbols];
+  for (let index = cards.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [cards[index], cards[other]] = [cards[other], cards[index]];
+  }
+  const tiles = cards.map(([symbol, name], index) => {
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'game-tile';
+    tile.dataset.tile = index;
+    tile.dataset.symbol = symbol;
+    tile.dataset.name = name;
+    tile.textContent = '·';
+    tileLabel(tile, 'face down');
+    return tile;
+  });
+  board.replaceChildren(...tiles);
+  gameStatus.textContent = '0 of 6 pairs matched.';
+}
+
+board.addEventListener('click', (event) => {
+  const tile = event.target.closest('button');
+  if (!tile || mismatched || tile.hasAttribute('data-open') || tile.getAttribute('aria-disabled') === 'true') return;
+  tile.setAttribute('data-open', '');
+  tile.textContent = tile.dataset.symbol;
+  tileLabel(tile, tile.dataset.name);
+  if (!first) {
+    first = tile;
+    gameStatus.textContent = `${tile.dataset.name}. Reveal a second tile.`;
+    return;
+  }
+  const previous = first;
+  first = null;
+  turns++;
+  if (previous.dataset.symbol === tile.dataset.symbol) {
+    for (const card of [previous, tile]) {
+      card.setAttribute('aria-disabled', 'true');
+      tileLabel(card, `${card.dataset.name}, matched`);
+    }
+    pairs++;
+    gameStatus.textContent = pairs === 6 ? `You matched all six pairs in ${turns} turns.` : `${pairs} of 6 pairs matched.`;
+    return;
+  }
+  mismatched = true;
+  gameStatus.textContent = `${previous.dataset.name} and ${tile.dataset.name}. Try another pair.`;
+  timer = setTimeout(() => {
+    for (const card of [previous, tile]) {
+      card.removeAttribute('data-open');
+      card.textContent = '·';
+      tileLabel(card, 'face down');
+    }
+    mismatched = false;
+  }, 850);
+});
+
+game.querySelector('[data-game-reset]').addEventListener('click', resetGame);
+resetGame();
+game.hidden = false;

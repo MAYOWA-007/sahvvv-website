@@ -14,4 +14,6 @@ The cover images in `assets/twenty/` come from the approved 6144 × 6144 Ice Blu
 
 The midnight oil and pearl gouache paintings are original ImageGen backgrounds. Each has a lighter phone export and a 2160 pixel desktop export upscaled from its 1536 pixel generation. Instrument Serif and Archivo are self-hosted under their included font licenses.
 
-The hero offers the artwork viewer and SAHVVV's Spotify profile. When the 20 Degrees release link is available, add the verified pre-save or streaming URL as the primary release action and retain a link to the artwork viewer. Dangerous links and playback are scoped to the existing single.
+The release date is December 11, 2026, as announced on SAHVVV’s Instagram. The same bio links to the Feature.fm campaign at https://ffm.to/4vry8dp, which handles Spotify and TIDAL pre-saves, Apple Music pre-add, and fan subscriptions. The website uses that one official destination and offers an all-day calendar download. The hero and links page work without JavaScript.
+
+The invitation opens on request, the video gallery uses public videos from SAHVVV’s official YouTube channel, and the collection includes original phone and desktop wallpapers plus the Frost Match game. The link-in-bio page is `/links/`.
