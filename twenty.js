@@ -82,11 +82,16 @@ const filmTitle = document.querySelector('[data-film-title]');
 const filmDirect = document.querySelector('[data-film-direct]');
 const filmControls = document.querySelector('[data-film-controls]');
 const filmStatus = document.querySelector('[data-film-status]');
+const filmViewport = document.querySelector('[data-film-viewport]');
 const films = [...document.querySelectorAll('[data-film]')];
+const mobileFilmLayout = matchMedia('(max-width: 700px)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let filmIndex = 0;
+let filmCarousel;
 
 function selectFilm(index) {
-  filmIndex = (index + films.length) % films.length;
+  if (index === filmIndex) return;
+  filmIndex = index;
   const selected = films[filmIndex];
   const title = selected.dataset.title;
   for (const film of films) film.removeAttribute('aria-current');
@@ -101,18 +106,47 @@ function selectFilm(index) {
   videoFrame.replaceChildren(launcher);
 }
 
+function moveFilm(index) {
+  const target = (index + films.length) % films.length;
+  filmCarousel?.scrollTo(target, reducedMotion.matches);
+  selectFilm(target);
+}
+
+function syncFilmLayout() {
+  filmCarousel?.destroy();
+  filmCarousel = undefined;
+  filmViewport.classList.remove('film-draggable');
+  if (!mobileFilmLayout.matches || !window.EmblaCarousel) return;
+  filmViewport.classList.add('film-draggable');
+  filmCarousel = window.EmblaCarousel(filmViewport, {
+    align: 'start',
+    containScroll: 'keepSnaps',
+    startIndex: filmIndex,
+    breakpoints: { '(prefers-reduced-motion: reduce)': { duration: 0 } },
+  });
+  filmCarousel.on('select', api => selectFilm(api.selectedScrollSnap()));
+}
+
+syncFilmLayout();
+mobileFilmLayout.addEventListener('change', syncFilmLayout);
 filmControls.hidden = false;
 filmStatus.textContent = `1 of ${films.length} · ${filmTitle.textContent}`;
 for (const button of filmControls.querySelectorAll('[data-film-step]')) {
-  button.addEventListener('click', () => selectFilm(filmIndex + Number(button.dataset.filmStep)));
+  button.addEventListener('click', () => moveFilm(filmIndex + Number(button.dataset.filmStep)));
 }
 for (const [index, film] of films.entries()) {
   film.addEventListener('click', (event) => {
     if (!standardClick(event)) return;
     event.preventDefault();
-    selectFilm(index);
+    moveFilm(index);
   });
 }
+filmViewport.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  moveFilm(filmIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+  films[filmIndex].focus({ preventScroll: true });
+});
 
 videoFrame.addEventListener('click', (event) => {
   const launch = event.target.closest('[data-video-launch]');
@@ -133,21 +167,10 @@ videoFrame.addEventListener('click', (event) => {
 
 const invitation = document.querySelector('[data-invitation-dialog]');
 const inviteOpen = document.querySelector('[data-invitation-open]');
-const unseal = invitation.querySelector('[data-unseal]');
-const invitationNote = invitation.querySelector('[data-invitation-note]');
 inviteOpen.addEventListener('click', (event) => {
   if (!standardClick(event) || typeof invitation.showModal !== 'function') return;
   event.preventDefault();
-  invitation.removeAttribute('data-unsealed');
-  unseal.hidden = false;
-  invitationNote.hidden = true;
   invitation.showModal();
-});
-unseal.addEventListener('click', () => {
-  invitation.setAttribute('data-unsealed', '');
-  invitationNote.hidden = false;
-  unseal.hidden = true;
-  invitationNote.querySelector('a').focus();
 });
 invitation.addEventListener('close', () => inviteOpen.focus({preventScroll:true}));
 

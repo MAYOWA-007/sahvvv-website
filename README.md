@@ -16,4 +16,4 @@ The midnight oil and pearl gouache paintings are original ImageGen backgrounds. 
 
 The release date is December 11, 2026, as announced on SAHVVV’s Instagram. The same bio links to the Feature.fm campaign at https://ffm.to/4vry8dp, which handles Spotify and TIDAL pre-saves, Apple Music pre-add, and fan subscriptions. The website uses that one official destination and offers an all-day calendar download. The hero and links page work without JavaScript.
 
-The invitation opens on request, the video gallery uses public videos from SAHVVV’s official YouTube channel, and the collection includes original phone and desktop wallpapers plus the Frost Match game. The link-in-bio page is `/links/`.
+The painted invitation opens on request with pre-save and calendar actions. The video gallery uses public videos from SAHVVV’s official YouTube channel and adds mobile swipe through Embla Carousel 8.6.0. The published vanilla JavaScript build and its MIT license are included in `assets/vendor/`. The collection includes phone and desktop wallpapers and the Frost Match game. The link-in-bio page is `/links/`.

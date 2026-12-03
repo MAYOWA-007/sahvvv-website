@@ -15,10 +15,13 @@
   <meta property="og:image:alt" content="20 Degrees artwork by SAHVVV">
   <meta property="og:url" content="https://sahvvv.com/">
   <link rel="canonical" href="https://sahvvv.com/">
-  <link rel="icon" href="assets/twenty/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="assets/twenty/20-degrees-favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/twenty/20-degrees-apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="twenty.css?v=launch1">
-  <script src="twenty.js?v=launch1" defer></script>
+  <link rel="stylesheet" href="twenty.css?v=launch2">
+  <script src="assets/vendor/embla-carousel-8.6.0.umd.js" defer></script>
+  <script src="twenty.js?v=launch2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -91,7 +94,11 @@
           <h2 id="music-title">Music</h2>
           <a class="text-link" href="https://open.spotify.com/artist/01E8UaxFLtlGVo5EguG2m7" target="_blank" rel="noopener noreferrer">SAHVVV on Spotify <span aria-hidden="true">↗</span></a>
         </div>
-        <article class="record record-new" aria-labelledby="new-record-title">
+        <nav class="release-jump" aria-label="Jump to a release">
+          <a href="#twenty-degrees">20 Degrees <span aria-hidden="true">↓</span></a>
+          <a href="#dangerous">Dangerous <span aria-hidden="true">↓</span></a>
+        </nav>
+        <article class="record record-new" id="twenty-degrees" aria-labelledby="new-record-title">
           <a href="assets/twenty/20-degrees-cover-2400.webp" data-artwork-open aria-label="View the 20 Degrees cover">
             <img class="record-cover" src="assets/twenty/20-degrees-cover-480.webp" alt="" width="480" height="480" loading="lazy">
           </a>
@@ -102,7 +109,7 @@
             <a class="text-link record-link" href="https://www.instagram.com/stories/highlights/17911663218329867/">20 Degrees on Instagram <span aria-hidden="true">↗</span></a>
           </div>
         </article>
-        <article class="record" aria-labelledby="record-title">
+        <article class="record" id="dangerous" aria-labelledby="record-title">
           <img class="record-cover" src="assets/dangerous-cover.jpg" alt="Dangerous cover by SAHVVV" width="760" height="760" loading="lazy">
           <div class="record-copy">
             <h3 id="record-title">Dangerous</h3>
@@ -141,11 +148,13 @@
           <span data-film-status role="status"></span>
           <button type="button" data-film-step="1" aria-label="Next video">→</button>
         </div>
-        <ul class="film-list" aria-label="Videos by SAHVVV">
-          <li><a data-film data-title="Dangerous" data-poster="assets/dangerous-video.jpg" aria-current="true" href="https://www.youtube.com/watch?v=Upq4jGPPyRs"><img src="assets/dangerous-video.jpg" alt="" width="1280" height="720" loading="lazy"><span>Dangerous<small>Official video</small></span></a></li>
-          <li><a data-film data-title="Painkiller" data-poster="assets/twenty/painkiller-video.jpg" href="https://www.youtube.com/watch?v=7vSk96coedc"><img src="assets/twenty/painkiller-video.jpg" alt="" width="480" height="360" loading="lazy"><span>Painkiller<small>Original song</small></span></a></li>
-          <li><a data-film data-title="Backseat" data-poster="assets/twenty/backseat-video.jpg" href="https://www.youtube.com/watch?v=0DY8W4zqfNQ"><img src="assets/twenty/backseat-video.jpg" alt="" width="480" height="360" loading="lazy"><span>Backseat<small>Original song</small></span></a></li>
-        </ul>
+        <div class="film-viewport" data-film-viewport>
+          <ul class="film-list" aria-label="Videos by SAHVVV">
+            <li><a data-film data-title="Dangerous" data-poster="assets/dangerous-video.jpg" aria-current="true" href="https://www.youtube.com/watch?v=Upq4jGPPyRs"><img src="assets/dangerous-video.jpg" alt="" width="1280" height="720" loading="lazy"><span>Dangerous<small>Official video</small></span></a></li>
+            <li><a data-film data-title="Painkiller" data-poster="assets/twenty/painkiller-video.jpg" href="https://www.youtube.com/watch?v=7vSk96coedc"><img src="assets/twenty/painkiller-video.jpg" alt="" width="480" height="360" loading="lazy"><span>Painkiller<small>Original song</small></span></a></li>
+            <li><a data-film data-title="Backseat" data-poster="assets/twenty/backseat-video.jpg" href="https://www.youtube.com/watch?v=0DY8W4zqfNQ"><img src="assets/twenty/backseat-video.jpg" alt="" width="480" height="360" loading="lazy"><span>Backseat<small>Original song</small></span></a></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -198,14 +207,13 @@
 
     <section class="invitation" id="invitation" aria-labelledby="invitation-title">
       <div class="shell invitation-inner">
-        <img src="assets/twenty/ice-invitation.webp" alt="" width="1200" height="800" loading="lazy">
-        <div class="invitation-copy">
+        <div>
+          <p class="invitation-date"><time datetime="2026-12-11">December 11, 2026</time></p>
           <h2 id="invitation-title">You’re invited</h2>
+        </div>
+        <div class="invitation-copy">
           <p>Pre-save <em>20 Degrees</em> or sign up for updates from SAHVVV on the official release page.</p>
-          <div class="invitation-actions">
-            <a class="button button-ice" href="https://ffm.to/4vry8dp" data-release-action>Open the release page <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://ffm.to/4vry8dp">Subscribe on Feature.fm <span aria-hidden="true">↗</span></a>
-          </div>
+          <a class="button button-ice" href="https://ffm.to/4vry8dp" data-release-action>Open the release page <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -238,13 +246,13 @@
   <dialog class="invitation-dialog" data-invitation-dialog aria-labelledby="invitation-dialog-title">
     <div class="invitation-dialog-inner">
       <form method="dialog"><button class="artwork-close" autofocus aria-label="Close the release invitation">Close <span aria-hidden="true">×</span></button></form>
-      <img src="assets/twenty/ice-invitation.webp" alt="" width="1200" height="800" loading="lazy">
       <div class="invitation-dom-copy">
+        <p class="invitation-date"><time datetime="2026-12-11">December 11, 2026</time></p>
         <h2 id="invitation-dialog-title">You’re invited</h2>
-        <button class="button button-ice" type="button" data-unseal>Unseal the invitation</button>
-        <div data-invitation-note hidden>
-          <p><em>20 Degrees</em> by SAHVVV arrives <time datetime="2026-12-11">December 11</time>.</p>
+        <p><em>20 Degrees</em> by SAHVVV</p>
+        <div class="invitation-actions">
           <a class="button button-ice" href="https://ffm.to/4vry8dp" data-release-action>Pre-save 20 Degrees <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="assets/twenty/20-degrees-release.ics" download>Add to calendar <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </div>

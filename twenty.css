@@ -324,6 +324,8 @@ body:has(.artwork-dialog[open]) { overflow: hidden; }
 
 .platform-note { color: var(--silver); font-size: .82rem; margin-top: .7rem; }
 .release-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+.release-jump { display: flex; flex-wrap: wrap; gap: 0 1.35rem; margin-top: .8rem; }
+.release-jump a { display: inline-flex; align-items: center; min-height: 44px; gap: .5rem; text-decoration: underline; text-underline-offset: .26em; }
 .record-date { font-size: .9rem; margin-block-end: 1rem; }
 .record-link { margin-inline-start: 1.1rem; }
 .film-controls { display: flex; gap: .8rem; justify-content: space-between; align-items: center; margin-top: 1rem; }
@@ -336,6 +338,10 @@ body:has(.artwork-dialog[open]) { overflow: hidden; }
 .film-list img { aspect-ratio: 16 / 9; width: 100%; height: auto; object-fit: cover; }
 .film-list a > span { display: grid; gap: .26rem; padding: .75rem; }
 .film-list small { color: var(--silver); font-size: .77rem; }
+.film-draggable { overflow: hidden; }
+.film-draggable .film-list { display: flex; gap: .65rem; touch-action: pan-y pinch-zoom; }
+.film-draggable .film-list li { flex: 0 0 73%; min-width: 0; }
+.film-draggable .film-list a:focus-visible { outline-offset: -3px; }
 
 .collection, .dates { padding-block: clamp(3.5rem, 7vw, 7.2rem); }
 .collection { background: #e8eef1; color: var(--ink); color-scheme: light; }
@@ -361,19 +367,22 @@ body:has(.artwork-dialog[open]) { overflow: hidden; }
 .release-date > time span { font: 400 .85rem/1 Archivo, Arial, sans-serif; }
 .dates p { margin-top: .65rem; color: var(--ice); line-height: 1.45; }
 
-.invitation { background: #0a1729; border-top: 1px solid var(--light-line); padding-block: clamp(2.8rem,6vw,5.4rem); }
-.invitation-inner { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.86fr); gap: clamp(1.5rem,6vw,6rem); align-items: center; }
-.invitation-inner img { width: 100%; height: auto; border: 1px solid var(--light-line); }
+.invitation, .invitation-dialog {
+  background: linear-gradient(100deg, rgb(5 14 25 / 82%), rgb(6 17 31 / 34%)), #0a1729 url('assets/twenty/invitation-brushwork.webp') center / cover;
+}
+.invitation { border-top: 1px solid var(--light-line); padding-block: clamp(3.1rem,7.2vw,7rem); }
+.invitation-inner { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.85fr); gap: clamp(1.5rem,6vw,6rem); align-items: end; }
 .invitation h2, .invitation-dialog h2 { font: 400 clamp(3.25rem,6vw,6rem)/.94 var(--display); letter-spacing: -.02em; }
 .invitation p, .invitation-dialog p { margin: .8rem 0 1.15rem; color: var(--ice); line-height: 1.55; }
+.invitation .invitation-date, .invitation-dialog .invitation-date { margin: 0 0 .7rem; color: var(--ice); font-size: .9rem; }
+.invitation-copy { padding-left: clamp(1rem,3.2vw,3rem); border-left: 1px solid var(--light-line); }
+.invitation-copy p { max-width: 29rem; margin-top: 0; }
 .invitation-actions { display: flex; align-items: center; gap: .25rem 1rem; flex-wrap: wrap; }
 .footer-links { justify-self: end; }
-.invitation-dialog { padding: .8rem; width: min(100% - 1.4rem,42rem); max-height: 95dvh; border: 1px solid var(--light-line); background: #0c1d31; color: var(--pearl); }
+.invitation-dialog { padding: clamp(.9rem, 3vw, 1.8rem); width: min(100% - 1.4rem,42rem); max-height: 95dvh; border: 1px solid var(--light-line); color: var(--pearl); }
 .invitation-dialog::backdrop { background: rgb(2 7 13 / 87%); }
 .invitation-dialog form { display: flex; justify-content: flex-end; padding-bottom: .55rem; }
-.invitation-dialog img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--light-line); transition: opacity .23s; }
-.invitation-dialog[data-unsealed] img { opacity: .84; }
-.invitation-dom-copy { padding: .9rem .25rem .4rem; }
+.invitation-dom-copy { padding: clamp(1.2rem, 6vw, 3.4rem) clamp(.25rem,4vw,2rem) clamp(1.2rem,4vw,2.4rem); }
 .invitation-dom-copy h2 { margin-bottom: .65rem; }
 body:has(.invitation-dialog[open]) { overflow: hidden; }
 
@@ -393,6 +402,5 @@ body:has(.invitation-dialog[open]) { overflow: hidden; }
   .film-list a > span { padding: .5rem .35rem; font-size: .83rem; overflow-wrap: anywhere; }
   .film-list small { font-size: .67rem; }
   .footer-links { justify-self: start; }
-  .invitation-dialog img { max-height: 40svh; }
   .show-dates { border-top: 1px solid var(--light-line); padding-top: 1.3rem; }
 }
