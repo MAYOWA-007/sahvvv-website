@@ -19,9 +19,11 @@
   <link rel="icon" href="assets/twenty/20-degrees-favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/twenty/20-degrees-apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="twenty.css?v=controls1">
+  <link rel="stylesheet" href="twenty.css?v=watch1">
+  <link rel="stylesheet" href="watch.css?v=watch1">
   <script src="assets/vendor/embla-carousel-8.6.0.umd.js" defer></script>
-  <script src="twenty.js?v=launch2" defer></script>
+  <script src="twenty.js?v=watch1" defer></script>
+  <script src="watch.js?v=watch1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -133,27 +135,66 @@
           <h2 id="watch-title">Watch</h2>
           <a class="text-link" href="https://www.youtube.com/@sahvvv" target="_blank" rel="noopener noreferrer">SAHVVV on YouTube</a>
         </div>
-        <div id="video-frame" class="video-frame">
-          <a class="video-launch" data-video-launch href="https://www.youtube.com/watch?v=Upq4jGPPyRs" target="_blank" rel="noopener noreferrer" aria-label="Play Dangerous official music video">
+        <article class="music-video" data-music-video aria-labelledby="dangerous-video-title">
+          <div class="music-video-stage" data-video-stage data-video-id="Upq4jGPPyRs">
             <img src="assets/dangerous-video.jpg" alt="" width="1280" height="720" loading="lazy">
-            <span class="play-button" aria-hidden="true"><span></span>Play video</span>
-          </a>
-        </div>
-        <div class="watch-caption">
-          <h3 data-film-title>Dangerous</h3>
-          <a class="text-link" data-film-direct href="https://www.youtube.com/watch?v=Upq4jGPPyRs" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
-        </div>
-        <div class="film-controls" data-film-controls hidden>
-          <button type="button" data-film-step="-1" aria-label="Previous video">Previous</button>
-          <span data-film-status role="status"></span>
-          <button type="button" data-film-step="1" aria-label="Next video">Next</button>
-        </div>
-        <div class="film-viewport" data-film-viewport>
-          <ul class="film-list" aria-label="Videos by SAHVVV">
-            <li><a data-film data-title="Dangerous" data-poster="assets/dangerous-video.jpg" aria-current="true" href="https://www.youtube.com/watch?v=Upq4jGPPyRs"><img src="assets/dangerous-video.jpg" alt="" width="1280" height="720" loading="lazy"><span>Dangerous<small>Official video</small></span></a></li>
-            <li><a data-film data-title="Painkiller" data-poster="assets/twenty/painkiller-video.jpg" href="https://www.youtube.com/watch?v=7vSk96coedc"><img src="assets/twenty/painkiller-video.jpg" alt="" width="480" height="360" loading="lazy"><span>Painkiller<small>Original song</small></span></a></li>
-            <li><a data-film data-title="Backseat" data-poster="assets/twenty/backseat-video.jpg" href="https://www.youtube.com/watch?v=0DY8W4zqfNQ"><img src="assets/twenty/backseat-video.jpg" alt="" width="480" height="360" loading="lazy"><span>Backseat<small>Original song</small></span></a></li>
-          </ul>
+          </div>
+          <div class="video-bar" data-video-bar hidden role="group" aria-label="Dangerous playback controls">
+            <button type="button" class="video-toggle" data-video-toggle>Play</button>
+            <span class="video-clock"><span data-video-elapsed>0:00</span><span aria-hidden="true"> / </span><span data-video-duration>0:00</span></span>
+            <input type="range" min="0" max="1" value="0" step="1" data-video-seek aria-label="Seek in the music video" disabled>
+            <button type="button" data-video-sound disabled>Sound on</button>
+            <button type="button" data-video-fullscreen hidden>Full screen</button>
+          </div>
+          <p class="video-state" data-video-state role="status" hidden></p>
+          <div class="watch-caption">
+            <div><p>Official music video</p><h3 id="dangerous-video-title">Dangerous</h3></div>
+            <a class="text-link" href="https://www.youtube.com/watch?v=Upq4jGPPyRs" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+          </div>
+        </article>
+        <div class="reel-section" aria-labelledby="reels-title">
+          <div class="section-heading">
+            <h3 id="reels-title">From Instagram</h3>
+            <a class="text-link" href="https://www.instagram.com/_sahvvv_/reels/" target="_blank" rel="noopener noreferrer">See all reels</a>
+          </div>
+          <div class="reel-viewport" data-reel-viewport>
+            <ul class="reel-list" aria-label="SAHVVV Instagram videos">
+              <li>
+                <a data-reel data-title="Just a Little Bit" href="https://www.instagram.com/reel/De7edadTmV4/">
+                  <img src="assets/twenty/reels/just-a-little-bit.webp" alt="" width="450" height="650" loading="lazy">
+                  <span class="reel-label">Just a Little Bit <small>28.9K views</small></span>
+                </a>
+              </li>
+              <li>
+                <a data-reel data-title="2:17" href="https://www.instagram.com/reel/DZ82ffbCnAh/">
+                  <img src="assets/twenty/reels/217.webp" alt="" width="450" height="650" loading="lazy">
+                  <span class="reel-label">2:17 <small>5,044 views</small></span>
+                </a>
+              </li>
+              <li>
+                <a data-reel data-title="A Couple Minutes" href="https://www.instagram.com/reel/DSN123RErwi/">
+                  <img src="assets/twenty/reels/a-couple-minutes.webp" alt="" width="450" height="650" loading="lazy">
+                  <span class="reel-label">A Couple Minutes <small>8,047 views</small></span>
+                </a>
+              </li>
+              <li>
+                <a data-reel data-title="Paper Planes" href="https://www.instagram.com/reel/C-TeeD1ycor/">
+                  <img src="assets/twenty/reels/paper-planes.webp" alt="" width="450" height="650" loading="lazy">
+                  <span class="reel-label">Paper Planes <small>4,532 views</small></span>
+                </a>
+              </li>
+              <li>
+                <a data-reel data-title="Dangerous teaser" href="https://www.instagram.com/reel/DV10jy1gkX9/">
+                  <img src="assets/twenty/reels/dangerous-teaser.webp" alt="" width="450" height="650" loading="lazy">
+                  <span class="reel-label">Dangerous teaser <small>11.5K views</small></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="reel-navigation" data-reel-navigation hidden>
+            <button type="button" data-reel-prev>Previous</button>
+            <button type="button" data-reel-next>Next</button>
+          </div>
         </div>
       </div>
     </section>
@@ -256,6 +297,14 @@
         </div>
       </div>
     </div>
+  </dialog>
+  <dialog class="reel-dialog" data-reel-dialog aria-labelledby="reel-dialog-title">
+    <div class="reel-dialog-header">
+      <h2 id="reel-dialog-title">Instagram reel</h2>
+      <form method="dialog"><button class="artwork-close" autofocus>Close</button></form>
+    </div>
+    <div class="reel-player" data-reel-player></div>
+    <a class="text-link" href="https://www.instagram.com/_sahvvv_/reels/" data-reel-direct target="_blank" rel="noopener noreferrer">Open in Instagram</a>
   </dialog>
 </body>
 </html>
