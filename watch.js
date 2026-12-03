@@ -17,6 +17,7 @@ let starting = false;
 let playRequested = false;
 let autoStarted = false;
 let progressTimer;
+let scrubbing = false;
 
 function youtubeAPI() {
   if (window.YT?.Player) return Promise.resolve();
@@ -47,8 +48,8 @@ function syncProgress() {
   const total = player.getDuration() || 0;
   const current = player.getCurrentTime() || 0;
   duration.textContent = time(total);
-  if (document.activeElement !== seek) {
-    seek.max = Math.ceil(total) || 1;
+  seek.max = Math.ceil(total) || 1;
+  if (!scrubbing) {
     seek.value = Math.round(current);
     elapsed.textContent = time(current);
   }
@@ -137,12 +138,21 @@ playButton.addEventListener('click', () => {
 });
 
 soundButton.addEventListener('click', () => {
-  if (player.isMuted()) player.unMute(); else player.mute();
-  soundButton.textContent = player.isMuted() ? 'Sound on' : 'Mute';
+  const enableSound = player.isMuted();
+  if (enableSound) player.unMute(); else player.mute();
+  soundButton.textContent = enableSound ? 'Mute' : 'Sound on';
 });
 
-seek.addEventListener('input', () => { elapsed.textContent = time(Number(seek.value)); });
-seek.addEventListener('change', () => { player.seekTo(Number(seek.value), true); });
+seek.addEventListener('input', () => {
+  scrubbing = true;
+  elapsed.textContent = time(Number(seek.value));
+});
+seek.addEventListener('change', () => {
+  player.seekTo(Number(seek.value), true);
+  scrubbing = false;
+});
+seek.addEventListener('blur', () => { scrubbing = false; });
+seek.addEventListener('pointercancel', () => { scrubbing = false; });
 
 fullscreen.hidden = !document.fullscreenEnabled;
 fullscreen.addEventListener('click', async () => {
